@@ -10,7 +10,7 @@ function postLogin(req, res) {
         return res.send("Invalid credentials");
     }
 
-    const users = fs.readFileSync('users.json', 'utf-8');
+    const users = fs.readFileSync('./database/users.json', 'utf-8');
     const userarray = JSON.parse(users);
 
     const user = userarray.find(

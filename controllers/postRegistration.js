@@ -20,7 +20,7 @@ function postRegistration(req, res) {
 
     
 
-    const users = fs.readFileSync('users.json', 'utf-8');
+    const users = fs.readFileSync('./database/users.json', 'utf-8');
     const userarray = JSON.parse(users);
 
     const email = useremail.trim().toLowerCase();
