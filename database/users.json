@@ -12,5 +12,12 @@
     "email": "admin01@gmail.com",
     "password": "$2b$12$ad/aZa4vHszk0FqrH6sBp./6ZVIjHU1KnbLd5wj..2HOz5yoIYhn2",
     "role": "super_admin"
+  },
+  {
+    "id": 3,
+    "name": "rector02",
+    "email": "rector02@gmail.com",
+    "password": "$2b$12$ah.cKX3QuzJRNBz8Vq0BkuLVOB0jebKsUakoibeLoki4ORk.zs8Nm",
+    "role": "rector"
   }
 ]

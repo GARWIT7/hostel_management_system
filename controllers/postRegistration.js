@@ -49,7 +49,7 @@ function postRegistration(req, res) {
     });
 
     fs.writeFileSync(
-        'users.json',
+        './database/users.json',
         JSON.stringify(userarray, null, 2)
     );
 
