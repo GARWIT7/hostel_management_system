@@ -1,213 +1,37 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hostel Management | Register</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #eef2f7;
-            padding: 20px;
-        }
-
-        .container {
-            background: white;
-            width: 100%;
-            max-width: 580px;
-            padding: 35px;
-            border-radius: 15px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
-        }
-
-        .logo {
-            width: 55px;
-            height: 55px;
-            background: #254c91;
-            color: white;
-            border-radius: 12px;
-            display: grid;
-            place-items: center;
-            font-size: 30px;
-            margin: 0 auto 15px;
-        }
-
-        h1 {
-            text-align: center;
-            font-size: 26px;
-            color: #17233b;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: #718096;
-            margin: 10px 0 30px;
-            font-size: 14px;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 18px;
-        }
-
-        label {
-            display: block;
-            font-size: 14px;
-            font-weight: bold;
-            color: #17233b;
-            margin-bottom: 8px;
-        }
-
-        input {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid #d6dce5;
-            border-radius: 7px;
-            font-size: 14px;
-            outline: none;
-        }
-
-        input:focus {
-            border-color: #254c91;
-            box-shadow: 0 0 0 3px rgba(37,76,145,0.1);
-        }
-
-        .role-info {
-            background: #f1f5fb;
-            padding: 14px;
-            border-radius: 7px;
-            margin: 22px 0;
-            color: #254c91;
-            font-size: 14px;
-        }
-
-        button {
-            width: 100%;
-            padding: 14px;
-            background: #254c91;
-            color: white;
-            border: none;
-            border-radius: 7px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        button:hover {
-            background: #19386f;
-        }
-
-        .footer {
-            text-align: center;
-            font-size: 14px;
-            margin-top: 22px;
-            color: #718096;
-        }
-
-        a {
-            color: #254c91;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        @media (max-width: 500px) {
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .container {
-                padding: 25px;
-            }
-        }
-    </style>
+    <title>Registration</title>
 </head>
-
 <body>
 
-    <div class="container">
+    <h1>Aazaad Registration</h1>
 
-        <div class="logo">&#8962;</div>
+    <form action="/register" method="POST">
 
-        <h1>Create Account</h1>
-        <p class="subtitle">Register for your hostel portal</p>
+        <input type="text" name="username"
+               placeholder="Enter name" required>
 
-        <form action="/register" method="POST">
+        <input type="email" name="useremail"
+               placeholder="Enter email" required>
 
-            <div class="form-grid">
+        <input type="password" name="userpassword"
+               placeholder="Enter password" required>
 
-                <div class="form-group">
-                    <label for="name">Full Name</label>
-                    <input type="text" id="name" name="username"
-                        placeholder="Enter your name" required>
-                </div>
+        <select name="role" required>
+            <option value="student">Student</option>
+            <option value="rector">Rector</option>
+            <option value="hostel">Hostel</option>
+            <option value="super_admin">Super Admin</option>
+        </select>
 
-                <div class="form-group">
-                    <label for="enrollment">Enrollment Number</label>
-                    <input type="text" id="enrollment" name="enrollment"
-                        placeholder="Enrollment number" required>
-                </div>
+        
 
-                <div class="form-group">
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email" name="useremail"
-                        placeholder="Enter your email" required>
-                </div>
+        <button type="submit">Register</button>
 
-                <div class="form-group">
-                    <label for="phone">Phone Number</label>
-                    <input type="tel" id="phone" name="phone"
-                        placeholder="Mobile number"
-                        pattern="[0-9]{10}" required>
-                </div>
+    </form>
 
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" name="userpassword"
-                        placeholder="Create password"
-                        minlength="8" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="confirmPassword">Confirm Password</label>
-                    <input type="password" id="confirmPassword"
-                        name="confirmPassword"
-                        placeholder="Repeat password" required>
-                </div>
-
-            </div>
-
-            <div class="role-info">
-                Account Type: <strong>Student</strong>
-            </div>
-
-            <button type="submit">Create Account</button>
-
-        </form>
-
-        <p class="footer">
-            Already have an account?
-            <a href="/login">Login</a>
-        </p>
-
-    </div>
+    <a href="/login">Login</a>
 
 </body>
 </html>

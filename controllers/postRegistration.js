@@ -1,35 +1,59 @@
-const fs = require('fs')
-const users = fs.readFileSync('users.json','utf-8')
-const bcrypt = require('bcrypt')
-const jwt = require('jsonwebtoken')
+const fs = require('fs');
+const bcrypt = require('bcrypt');
 
+function postRegistration(req, res) {
 
-function postregister(req,res){
-    console.log(req.body)
-let userarray = JSON.parse(users)
+    const { username, useremail, userpassword, role,
+             } = req.body;
 
-let user = userarray.find(usr=>usr.email == req.body.useremail)
-if(user!=undefined){
-    res.send("tum pahle se registerd ho ")
-}else{
+    const roles = ['student', 'rector', 'hostel', 'super_admin'];
 
-    if(req.body.username == undefined || req.body.useremail == undefined || req.body.userpassword == undefined){
-        res.send("bhaiya sahi se form fill karo")
+    if (!roles.includes(role)) {
+        return res.send("Invalid role");
     }
 
- // hashing the password
-let hash = bcrypt.hashSync(req.body.userpassword,6)
-userarray.push({
-    id: userarray.length +1,
-    name: req.body.username,
-    email : req.body.useremail,
-    password: hash
-})
+    if (![username, useremail, userpassword].every(
+        v => typeof v === 'string' && v.trim()
+    )) {
+        return res.send("Fill all fields");
+    }
 
-fs.writeFileSync('users.json',JSON.stringify(userarray) , 'utf-8')
+    
 
-    res.send("hogya")
+    const users = fs.readFileSync('users.json', 'utf-8');
+    const userarray = JSON.parse(users);
+
+    const email = useremail.trim().toLowerCase();
+
+    const user = userarray.find(
+        usr => usr.email === email
+    );
+
+    if (user) {
+        return res.send("User already registered");
+    }
+
+    if (userpassword.length < 8 ||
+        Buffer.byteLength(userpassword, 'utf8') > 72) {
+        return res.send("Invalid password length");
+    }
+
+    const hash = bcrypt.hashSync(userpassword, 12);
+
+    userarray.push({
+        id: Math.max(0, ...userarray.map(u => u.id)) + 1,
+        name: username.trim(),
+        email: email,
+        password: hash,
+        role: role
+    });
+
+    fs.writeFileSync(
+        'users.json',
+        JSON.stringify(userarray, null, 2)
+    );
+
+    return res.redirect('/login');
 }
-}
 
-module.exports = postregister
+module.exports = postRegistration;

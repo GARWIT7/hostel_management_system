@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "name": "student01",
+    "email": "student01@gmail.com",
+    "password": "$2b$12$5sMcOkFHS14l7nMCxPf/QOtnzK9VUkVbRUzMBl7kXkiwjbZtk74Aq",
+    "role": "student"
+  },
+  {
+    "id": 2,
+    "name": "admin01",
+    "email": "admin01@gmail.com",
+    "password": "$2b$12$ad/aZa4vHszk0FqrH6sBp./6ZVIjHU1KnbLd5wj..2HOz5yoIYhn2",
+    "role": "super_admin"
+  }
+]
